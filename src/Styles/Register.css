@@ -1,0 +1,30 @@
+.Reg-Container{
+  height:90vh ;
+  width: 100%;
+  background-color: #0d0d0d;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.Reg-Form{
+  padding: 30px 50px;
+  background-color: rgb(253, 253, 253);
+  display: flex;
+  flex-direction: column;
+  gap:10px;
+  border-radius: 10px;
+}
+
+.Reg-Form  input{
+  font-size: medium;
+  padding: 5px 10px;
+  background: none;
+  outline:none;
+  border: 1px solid black;
+}
+
+
+.Reg-Form  input:hover{
+  border: 1px solid rgb(12, 42, 235);
+}

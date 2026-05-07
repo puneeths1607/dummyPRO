@@ -1,0 +1,33 @@
+.nav{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    background-color: #f8f8f8;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.nav-Logo{
+    flex:0.4;
+    color: #333;
+}
+
+.nav-Menu{
+    flex:1;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+
+.nav-Menu a{
+    text-decoration: none;
+    color: #333;
+    font-weight: bold;
+}
+
+.nav-BTN{
+    flex:0.3;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+}

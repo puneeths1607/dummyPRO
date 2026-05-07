@@ -1,0 +1,29 @@
+.MEN {
+    height: 400px;
+    /* width: auto; */
+    background-color: royalblue;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* flex-wrap: wrap; */
+    overflow: auto;
+
+}
+
+.MEN-card {
+    height: 300px;
+    width: 250px;
+    background-color: black;
+    margin: 10px;
+}
+
+.MEN-card img {
+    height: 100%;
+    width: 100%;
+}
+
+
+.MEN-card:hover {
+    transform: scale(1.1);
+    transition: all 0.5s ease-in-out;
+}
