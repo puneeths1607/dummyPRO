@@ -1,31 +1,9 @@
-import React, { useEffect, useState } from 'react'
-import axios from 'axios';
-
 import "../Styles/BoysPRO.css"
+import useFetch from '../hooks/useFetch'
 
 const BoysPRO = () => {
 
-    let [Data, setData] = useState([]);
-
-    let URL = "http://localhost:5001/boys"
-
-
-    console.log(Data);
-
-    const BoysPROData = () => {
-        axios.get(URL)
-            .then((res) => {
-                setData(res.data)
-            })
-            .catch(() => {
-                console.log("something went wrong");
-            })
-    }
-
-    useEffect(() => {
-        BoysPROData()
-    }, [])
-
+    const Data = useFetch("http://localhost:5001/boys")
 
     return (
         <div className='BoysPRO-container'>
