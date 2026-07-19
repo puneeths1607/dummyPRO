@@ -3,17 +3,19 @@ import "../Styles/Women.css"
 import axios from 'axios';
 const Women = () => {
     const [WoMen, setWoMen] = useState([]);
+    const [error, setError] = useState(null);
 
   let WOMEN_URL = "http://localhost:5000/women";
 
   const WOMenData = () => {
     axios.get(WOMEN_URL)
       .then((res) => {
-        // console.log(res.data)
         setWoMen(res.data)
+        setError(null)
       })
       .catch((err) => {
-        console.log("some thing went wrong", err)
+        console.error("Failed to fetch women products", err)
+        setError("Failed to load products. Please try again later.")
       })
 
   }
@@ -25,6 +27,7 @@ const Women = () => {
   return (
      <div>
       <h1>Medal Worthy Brands To Bag</h1>
+      {error && <p className="WOMEN-error" role="alert">{error}</p>}
       <div className="WOMEN">
 
         {WoMen.map((x) => {
