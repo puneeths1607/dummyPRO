@@ -20,8 +20,7 @@ const Register = () => {
     email,
     gender,
     mobile,
-    password,
-    confirmpassword
+    password
   }
 
   let navigate = useNavigate()
@@ -32,12 +31,12 @@ const Register = () => {
       return false
     }
 
-    if (name.length < 3 && name.length > 25) {
+    if (name.length < 3 || name.length > 25) {
       alert("Name should be of 3 characters to 25 characters")
       return false
     }
 
-    if (!email.includes("@", ".")) {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       alert("Enter Valid Email")
       return false
     }
@@ -62,34 +61,34 @@ const Register = () => {
 
 
 
-  const PostData = () => {
+  const PostData = (e) => {
+
+    if (e) {
+      e.preventDefault()
+    }
 
     if (!Validate()) {
       return false
     }
 
-    // email is existded or not 
+    // check whether the email already exists before creating the account
     axios.get(URL)
       .then((res) => {
-        res.data.find((users) => {
-          if (users.email === email) {
-            alert("Email Already Exist")
-            return false
-          }
-        })
-      })
-    axios.post(URL, data)
-      .then(() => {
-        alert("Registration Successfull")
-        navigate("/Login")
+        const emailExists = res.data.some((user) => user.email === email)
+        if (emailExists) {
+          alert("Email Already Exist")
+          return
+        }
 
-      }).catch(() => {
+        return axios.post(URL, data)
+          .then(() => {
+            alert("Registration Successfull")
+            navigate("/Login")
+          })
+      })
+      .catch(() => {
         alert("Registration Failed , Try Again , something went wrong , please try again")
       })
-
-
-
-
 
   }
 
