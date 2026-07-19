@@ -6,19 +6,19 @@ import "../Styles/BoysPRO.css"
 const BoysPRO = () => {
 
     let [Data, setData] = useState([]);
+    let [error, setError] = useState(null);
 
     let URL = "http://localhost:5001/boys"
-
-
-    console.log(Data);
 
     const BoysPROData = () => {
         axios.get(URL)
             .then((res) => {
                 setData(res.data)
+                setError(null)
             })
-            .catch(() => {
-                console.log("something went wrong");
+            .catch((err) => {
+                console.error("Failed to fetch boys products", err)
+                setError("Failed to load products. Please try again later.")
             })
     }
 
@@ -29,6 +29,8 @@ const BoysPRO = () => {
 
     return (
         <div className='BoysPRO-container'>
+
+            {error && <p className='BoysPRO-error' role="alert">{error}</p>}
 
             {Data.map((x) => {
                 return (

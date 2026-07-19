@@ -62,30 +62,29 @@ const Register = () => {
 
 
 
-  const PostData = () => {
+  const PostData = async (e) => {
+    e.preventDefault()
 
     if (!Validate()) {
       return false
     }
 
-    // email is existded or not 
-    axios.get(URL)
-      .then((res) => {
-        res.data.find((users) => {
-          if (users.email === email) {
-            alert("Email Already Exist")
-            return false
-          }
-        })
-      })
-    axios.post(URL, data)
-      .then(() => {
-        alert("Registration Successfull")
-        navigate("/Login")
+    // check whether the email already exists
+    try {
+      const res = await axios.get(URL)
+      const emailExists = res.data.some((users) => users.email === email)
+      if (emailExists) {
+        alert("Email Already Exist")
+        return false
+      }
 
-      }).catch(() => {
-        alert("Registration Failed , Try Again , something went wrong , please try again")
-      })
+      await axios.post(URL, data)
+      alert("Registration Successfull")
+      navigate("/Login")
+    } catch (err) {
+      console.error("Registration failed", err)
+      alert("Registration Failed , Try Again , something went wrong , please try again")
+    }
 
 
 
